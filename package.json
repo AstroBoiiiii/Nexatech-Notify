@@ -1,0 +1,13 @@
+{
+  "name": "nexatech-notify",
+  "version": "1.0.0",
+  "description": "Distributed real-time notification system (WebSocket + Redis) for CSC 2883",
+  "scripts": {
+    "server1": "node server1.js",
+    "server2": "node server2.js"
+  },
+  "dependencies": {
+    "redis": "^4.7.0",
+    "ws": "^8.18.0"
+  }
+}
