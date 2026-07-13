@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaTech Notify</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================ LOGIN SCREEN ============================ -->
+  <section id="login" class="login">
+    <div class="login-card">
+      <h1>🔔 NexaTech Notify</h1>
+      <p class="sub">Real-time announcements for lecturers &amp; students</p>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Enter your name…" autocomplete="off" />
+
+      <label for="role">Role</label>
+      <select id="role">
+        <option value="Lecturer">Lecturer</option>
+        <option value="Student">Student</option>
+      </select>
+
+      <button id="joinBtn">Join</button>
+    </div>
+  </section>
+
+  <!-- ============================= MAIN APP ============================== -->
+  <section id="app" class="app hidden">
+
+    <!-- Top header bar: welcome, current server, online count, role, logout -->
+    <header class="topbar">
+      <span id="welcome" class="pill pill-welcome">👋 Welcome, …</span>
+
+      <span class="topbar-label">🔌 Connected to:</span>
+      <!-- This badge is the "current server connection display". It changes
+           colour+text when the client fails over to the other server. -->
+      <span id="serverBadge" class="pill pill-connecting">connecting…</span>
+
+      <span class="topbar-label">👥 Online Users:</span>
+      <span id="userCount" class="pill pill-count">0</span>
+
+      <span class="topbar-spacer"></span>
+
+      <span id="roleBadge" class="pill">…</span>
+      <button id="logoutBtn" class="logout">Logout</button>
+    </header>
+
+    <div class="layout">
+
+      <!-- Connected users list (shared across both servers via Redis) -->
+      <aside class="panel sidebar">
+        <h2>👥 Connected Users</h2>
+        <ul id="userList" class="user-list"></ul>
+      </aside>
+
+      <!-- Message feed + response composer -->
+      <main class="panel chat">
+        <div id="messages" class="messages"></div>
+
+        <div class="composer">
+          <label class="composer-label">💬 Send a Response / Reply:</label>
+          <div class="composer-row">
+            <input id="responseInput" type="text" placeholder="Type your response…" />
+            <button id="responseBtn">Send Response</button>
+          </div>
+          <p class="composer-hint">Responses are visible to all users</p>
+        </div>
+      </main>
+
+      <!-- Lecturer-only announcement panel (hidden for students) -->
+      <aside id="announcePanel" class="panel announce hidden">
+        <h2>📣 Lecturer Announcements</h2>
+        <p class="announce-hint">Send official announcement to ALL users:</p>
+        <textarea id="announceInput" rows="5" placeholder="Enter announcement message…"></textarea>
+        <button id="announceBtn">📣 Send Announcement</button>
+        <p class="announce-note">Announcements are highlighted and appear as official notices</p>
+      </aside>
+
+    </div>
+  </section>
+
+  <script src="client.js"></script>
+</body>
+</html>
